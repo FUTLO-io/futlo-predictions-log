@@ -1,6 +1,6 @@
 match_id,date_utc,league,country,home_team,away_team,p_home,p_draw,p_away,predicted_at_utc,home_goals,away_goals,result,model_version,odds_home,odds_draw,odds_away,source
-271548,2026-11-08T16:00:00Z,Scottish Premiership,Scotland,Celtic,Kilmarnock,0.7357,0.1617,0.1026,2026-11-08T07:58:21Z,1,0,H,elolambda|v1-20261003|ad-gxs-v1-20261004|admin-override|pa_season_v1,,,,
-271549,2026-11-21T15:00:00Z,Scottish Premiership,Scotland,Celtic,ST Mirren,0.8106,0.1226,0.0668,2026-11-19T14:42:38Z,4,1,H,elolambda|v1-20261003|ad-gxs-v1-20261004|admin-override|pa_season_v1,,,,
+271548,2026-11-08T16:00:00Z,Scottish Premiership,Scotland,Celtic,Kilmarnock,0.7357,0.1617,0.1026,2026-11-08T07:58:21Z,1,0,H,futlo_elolambda_ad_local_v1_legacy,,,,
+271549,2026-11-21T15:00:00Z,Scottish Premiership,Scotland,Celtic,ST Mirren,0.8106,0.1226,0.0668,2026-11-19T14:42:38Z,4,1,H,futlo_elolambda_ad_local_v1_legacy,,,,
 1636435,2026-11-26T15:30:00Z,UEFA Conference League,International,Kairat Almaty,Mjallby AIF,0.3801,0.2629,0.3570,2026-11-26T14:00:11Z,1,0,H,futlo_elolambda_ad_local_v3,,,,
 265650,2026-11-26T17:45:00Z,UEFA Europa League,International,Marseille,Levski Sofia,0.7085,0.1828,0.1087,2026-11-26T17:00:12Z,1,0,H,futlo_elolambda_ad_local_v3,,,,
 265651,2026-11-26T17:45:00Z,UEFA Europa League,International,Celta Vigo,Bournemouth,0.1778,0.2269,0.5953,2026-11-26T17:00:12Z,1,2,A,futlo_elolambda_ad_local_v3,,,,

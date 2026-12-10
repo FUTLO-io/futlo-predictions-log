@@ -33,4 +33,4 @@ Odds columns are filled only when a **closing** Bet365 1X2 snapshot was captured
 
 ## Current files
 
-The first public window is kickoffs from 5 November to 4 December 2026, Europe/Kiev. Live pre-match history is sparse before 26 November 2026 (two earlier matches on 8 and 21 November are included). See the repository README for counts, exclusions, and how to score the files.
+The first public window is kickoffs from 5 November to 9 December 2026, Europe/Kiev. Pre-match history is sparse before 26 November 2026 (two earlier matches on 8 and 21 November are included). See the repository README for counts, exclusions, and how to score the files.

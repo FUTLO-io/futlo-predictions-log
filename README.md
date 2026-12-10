@@ -50,44 +50,44 @@ You can pass one file or several. The command above scores the first public wind
 
 ## Results
 
-First public window: finished matches with a kickoff from **5 November to 4 December 2026, Europe/Kiev**, and a pre-match forecast stored before kickoff. **271** matches (232 in November, 39 on 1–4 December). 26 competitions.
+First public window: finished matches with a kickoff from **5 November to 9 December 2026, Europe/Kiev**, and a pre-match forecast stored before kickoff. **485** matches (232 in November, 253 on 1–9 December). 27 competitions.
 
-Live pre-match history is regular only from **26 November 2026**. Two earlier matches (8 and 21 November) are included; there is no complete November archive before that date.
+Pre-match history is regular only from **26 November 2026**. Two earlier matches (8 and 21 November) are included; there is no complete November archive before that date.
 
 | Metric | Model | Uniform (1/3) | Bookmaker (de-vigged closing)* |
 | --- | ---: | ---: | ---: |
-| Accuracy | 0.5277 | 0.3333 | 0.5806 |
-| Brier score | 0.5958 | 0.6667 | 0.5491 |
-| Log-loss | 0.9988 | 1.0986 | 0.9263 |
+| Accuracy | 0.4990 | 0.3333 | 0.4872 |
+| Brier score | 0.6181 | 0.6667 | 0.6120 |
+| Log-loss | 1.0310 | 1.0986 | 1.0182 |
 
-\*Bet365 closing 1X2 odds are available for **62** of the 271 matches. On that subset the model scores accuracy **0.5484**, Brier **0.5534**, and log-loss **0.9344**. The bookmaker line is slightly better on this small sample. The model beats the uniform baseline on the full 271-match set.
+\*Bet365 closing 1X2 odds are available for **273** of the 485 matches. On that subset the model scores accuracy **0.4872**, Brier **0.6243**, and log-loss **1.0393**. Accuracy is the same as the bookmaker line on this subset; the bookmaker line is better on Brier score and log-loss. The model beats the uniform baseline on the full 485-match set.
 
-Calibration of the model (all 1X2 outcome probabilities, 271 matches):
+Calibration of the model (all 1X2 outcome probabilities, 485 matches):
 
 | Bin | Mean predicted | Observed frequency | n |
 | --- | ---: | ---: | ---: |
-| 0.0–0.1 | 0.0685 | 0.0938 | 32 |
-| 0.1–0.2 | 0.1579 | 0.1684 | 95 |
-| 0.2–0.3 | 0.2490 | 0.2500 | 340 |
-| 0.3–0.4 | 0.3453 | 0.3269 | 104 |
-| 0.4–0.5 | 0.4512 | 0.4679 | 109 |
-| 0.5–0.6 | 0.5480 | 0.5588 | 68 |
-| 0.6–0.7 | 0.6411 | 0.6333 | 30 |
-| 0.7–0.8 | 0.7443 | 0.6316 | 19 |
-| 0.8–0.9 | 0.8341 | 0.8000 | 15 |
+| 0.0–0.1 | 0.0706 | 0.1224 | 49 |
+| 0.1–0.2 | 0.1587 | 0.1771 | 175 |
+| 0.2–0.3 | 0.2496 | 0.2751 | 607 |
+| 0.3–0.4 | 0.3471 | 0.3161 | 193 |
+| 0.4–0.5 | 0.4466 | 0.4301 | 193 |
+| 0.5–0.6 | 0.5449 | 0.5169 | 118 |
+| 0.6–0.7 | 0.6431 | 0.5846 | 65 |
+| 0.7–0.8 | 0.7419 | 0.6061 | 33 |
+| 0.8–0.9 | 0.8388 | 0.8095 | 21 |
 | 0.9–1.0 | 0.9099 | 1.0000 | 1 |
 
-Mid-range bins are close to the diagonal. The 0.7–0.8 bin is a little optimistic (mean predicted 0.74, observed 0.63) on only 19 observations. This is an early window, not a long-run proof of an edge over the closing line.
+Low bins are a little under-confident, and the higher bins are optimistic: in the 0.6–0.7 bin the mean prediction is 0.64 against an observed 0.58 (65 observations), and in the 0.7–0.8 bin 0.74 against 0.61 (33 observations). This is an early window, not a long-run proof of an edge over the closing line.
 
 Output of `python evaluate.py data/predictions_2026-11.csv data/predictions_2026-12.csv`:
 
 ```
-Matches:  271
+Matches:  485
 
                          Model   Uniform  Bookmaker*
-Accuracy                 0.5277  0.3333  0.5806
-Brier score              0.5958  0.6667  0.5491
-Log-loss                 0.9988  1.0986  0.9263
+Accuracy                 0.4990  0.3333  0.4872
+Brier score              0.6181  0.6667  0.6120
+Log-loss                 1.0310  1.0986  1.0182
 ```
 
 ## Data dictionary
@@ -96,13 +96,13 @@ See [data/README.md](data/README.md) for column definitions. In short: one row p
 
 ## Coverage notes
 
-In the requested window, 766 finished matches had a recorded score. 22 had no forecast row. **473** forecasts were written only after kickoff and are **excluded** from this log. The remaining **271** have `predicted_at_utc` strictly before kickoff.
+In this window, 980 finished matches had a recorded score. 22 had no forecast row. **473** forecasts were written only after kickoff and are **excluded** from this log. The remaining **485** have `predicted_at_utc` strictly before kickoff.
 
 The timestamp is the last pre-kickoff write of the forecast (the stored probabilities are not updated after kickoff in this set). There is no separate first-created timestamp in the export.
 
-Closing odds are included only for true closing snapshots, not for earlier mid-cycle prices, so most November rows have empty odds columns. All 39 December rows in this window have Bet365 closing odds.
+Closing odds are included only for true closing snapshots, not for earlier mid-cycle prices, so most November rows have empty odds columns. 250 of the 253 December rows in this window have Bet365 closing odds.
 
-Almost every row uses model version `futlo_elolambda_ad_local_v3`. Two early rows carry a legacy version label.
+483 rows use model version `futlo_elolambda_ad_local_v3`. Two early rows use `futlo_elolambda_ad_local_v1_legacy`.
 
 ## Update cadence
 
